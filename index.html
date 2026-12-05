@@ -1,0 +1,1585 @@
+<!doctype html>
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1" name="viewport" />
+    <meta
+      content="https://thinkloc.github.io/assets/actions-poster.webp"
+      property="og:image"
+    />
+    <meta content="#ffffff" name="theme-color" />
+    <title>
+      ThinkLoc · Making Localization Thinkable through Grounding Actions
+    </title>
+    <meta
+      content="Watch a vision-language model add, delete and move its own bounding boxes as it reasons."
+      name="description"
+    />
+    <link href="assets/icon.svg?v=28" rel="icon" />
+    <link rel="preload" href="assets/fonts/stix-two-text.woff2" as="font" type="font/woff2" crossorigin />
+    <link href="style.css?v=transfer-results" rel="stylesheet" />
+    <script defer src="contents.js?v=1"></script>
+    <script defer src="scroll-focus.js?v=full-size-film"></script>
+    <script defer="" src="replay.js?v=12"></script>
+    <script defer="" src="stage-motion.js"></script>
+    <script defer="" src="app.js?v=35"></script>
+    <script defer="" src="method.js?v=arrival-tour"></script>
+    <script defer src="seeding.js?v=four-groups"></script>
+    <script defer="" src="hands.js?v=arrival-tour"></script>
+    <script defer src="concept-film.js?v=film-theater"></script>
+    <script defer="" src="driving.js?v=arrival-tour"></script>
+    <script defer="" src="supplementary-data.js?v=15"></script>
+    <script defer="" src="supplementary.js?v=arrival-tour"></script>
+    <script defer="" src="qualitative-data.js?v=19"></script>
+    <script defer="" src="qualitative.js?v=arrival-tour"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap nav">
+        <a class="brand" href="#main"
+          ><img
+            alt=""
+            height="25"
+            src="assets/icon.svg?v=28"
+            width="25"
+          />ThinkLoc</a
+        >
+        <button class="contents-toggle" type="button" aria-controls="section-contents" aria-expanded="false" aria-label="Page contents">
+          <span>Contents</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+        </button>
+        <nav class="contents" id="section-contents" aria-label="Page sections">
+          <div><a href="#film">Concept film</a><a href="#hands">Grounding actions</a></div>
+          <div><a href="#method-fig-9">Data seeding</a><a href="#method-fig-5">E²RPO training</a></div>
+          <div><a href="#results">Benchmarks</a><a href="#traces">Action traces</a><a href="#more-results">Case gallery</a><a href="#driving">Driving</a></div>
+          <div><a href="#citation">Cite</a></div>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <section class="wrap mast">
+        <div class="mast-row">
+          <span class="wordmark"><span>Think</span><span class="wordmark-loc">Loc<span class="wordmark-box" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></span>
+          <h1 class="paper-title">
+            Making Localization Thinkable<br class="wide" />
+            through Grounding Actions
+          </h1>
+        </div>
+        <div class="authors">
+          <a href="https://openreview.net/profile?id=~Xiangxuan_Ren1"
+            >Xiangxuan Ren<sup>1</sup></a
+          ><a href="https://openreview.net/profile?id=~Pin_Tang1"
+            >Pin Tang<sup>1</sup></a
+          ><a href="https://openreview.net/profile?id=~Guoqing_Wang1"
+            >Guoqing Wang<sup>1</sup></a
+          ><a href="https://openreview.net/profile?id=~Liping_Hou1"
+            >Liping Hou<sup>2</sup></a
+          ><a href="https://openreview.net/profile?id=~Haifeng_Tu1"
+            >Haifeng Tu<sup>3</sup></a
+          ><a href="https://openreview.net/profile?id=~Guodongfang_Zhao1"
+            >Guodongfang Zhao<sup>2</sup></a
+          ><a href="https://openreview.net/profile?id=~Chao_Ma3"
+            >Chao Ma<sup>1</sup></a
+          >
+        </div>
+        <div class="affiliations">
+          <span
+            ><sup>1</sup>
+            <a
+              href="https://www.sjtu.edu.cn/"
+              title="Shanghai Jiao Tong University · CN"
+              >Shanghai Jiao Tong University</a
+            ></span
+          ><span
+            ><sup>2</sup>
+            <a
+              href="https://www.huawei.com/"
+              title="Huawei Technologies Ltd. · CN"
+              >Huawei Technologies Ltd.</a
+            ></span
+          ><span
+            ><sup>3</sup>
+            <a
+              href="https://www.hit.edu.cn/"
+              title="Harbin Institute of Technology · CN"
+              >Harbin Institute of Technology</a
+            ></span
+          >
+        </div>
+        <nav class="paper-resources" aria-label="Research resources">
+          <a href="assets/ThinkLoc.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg>
+            Paper
+          </a>
+          <a href="https://arxiv.org/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 4 8 16m0-16-3 6m-2 4-3 6"/></svg>
+            arXiv
+          </a>
+          <a href="https://github.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/></svg>
+            GitHub
+          </a>
+          <a href="https://huggingface.co/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"/></svg>
+            Data
+          </a>
+        </nav>
+      </section>
+
+      <section class="wrap concept-film" id="film" aria-label="ThinkLoc research film">
+        <div class="film-frame" id="film-viewer">
+        <div class="film-screen">
+        <video id="concept-player" data-score="assets/thinkloc-score.m4a" data-movie="assets/thinkloc-film.mp4?cut=two-axes" width="1920" height="1080" controls muted playsinline loop preload="auto" poster="assets/thinkloc-film-poster.webp?cut=reasoning-about-edges" aria-label="ThinkLoc concept film, from reasoning about the target to reasoning about its boundaries with one image encoding">
+          <source src="assets/thinkloc-picture-720.mp4?cut=two-axes" media="(max-width: 760px)" type="video/mp4">
+          <source src="assets/thinkloc-picture.mp4?cut=two-axes" type="video/mp4">
+          <track kind="captions" srclang="en" label="English" src="assets/thinkloc-film.vtt?cut=two-axes">
+          <a href="assets/thinkloc-film.mp4?cut=two-axes">Watch the ThinkLoc concept film</a>
+        </video>
+        <button type="button" class="film-enlarge" aria-label="Enlarge film" aria-controls="film-viewer" aria-expanded="false" title="Enlarge film">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path class="zoom-icon" d="M4 10V4h6M14 4h6v6M20 14v6h-6M10 20H4v-6"/><path class="close-icon" d="m6 6 12 12m0-12L6 18"/></svg></span>
+        </button>
+        <button class="film-audio" type="button" aria-controls="concept-player" aria-pressed="false" aria-label="Film soundtrack">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="sound-cross" d="m16 9 5 6m0-6-5 6"/><path class="sound-wave" d="M15.5 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/></svg>
+          <span>Enable sound</span>
+        </button>
+        </div>
+        </div>
+      </section>
+
+      <section class="wrap hands" id="hands" aria-labelledby="hands-title">
+        <h2 class="grounding-title" id="hands-title">
+          <span>Give visual reasoning a hand</span>
+          <span class="grounding-title-arrow" aria-hidden="true">→</span>
+          <span>Let vision-language models act on what they see</span>
+        </h2>
+
+        <p class="grounding-premise">ThinkLoc extends visual reasoning from <em>which object the query describes</em> to <em>where each edge of its box belongs.</em> <a href="#method">See how ThinkLoc learns these actions.</a></p>
+
+        <div class="grounding-demo workbench" id="actions">
+          <div class="grounding-toolbar">
+            <div class="grounding-question">
+              <span class="tiny">Query</span>
+              <span>“The bus that is <span class="query-evidence">almost out of view</span>.”</span>
+            </div>
+            <button class="grounding-motion" aria-label="Pause grounding demonstration" id="motion" type="button">
+              <span class="motion-symbol" aria-hidden="true">Ⅱ</span>
+              <span id="motion-text">Pause</span>
+            </button>
+          </div>
+
+          <div class="grounding-body">
+            <svg class="grounding-leader" aria-hidden="true">
+              <g opacity="0">
+                <path pathLength="1" class="grounding-leader-shadow" />
+                <path pathLength="1" class="grounding-leader-line" />
+                <polygon class="flow-tip" points="0,0 -8,-4 -6,0 -8,4" />
+              </g>
+            </svg>
+            <div class="grounding-picture">
+              <div class="stage" id="stage">
+                <img
+                  alt="Two red buses on Oxford Street. The target is crossing the left edge."
+                  loading="lazy" decoding="async"
+                  height="3456"
+                  src="assets/bus-1800.webp"
+                  width="5034"
+                />
+                <div aria-hidden="true" class="action-overlay"></div>
+                <svg class="grounding-overlay" aria-hidden="true">
+                  <g class="boundary-reasoning" opacity="0">
+                    <path class="boundary-band" />
+                    <path class="boundary-guide" />
+                    <g class="boundary-tag" data-edge="top">
+                      <rect x="0" y="-13" width="87" height="19" rx="3"/>
+                      <text x="6" y="0">Top y</text>
+                    </g>
+                    <g class="boundary-tag" data-edge="right">
+                      <rect x="0" y="-13" width="87" height="19" rx="3"/>
+                      <text x="6" y="0">Right x</text>
+                    </g>
+                  </g>
+                  <g class="grounding-edge-focus" opacity="0">
+                    <path class="grounding-edge-halo" />
+                    <path class="grounding-edge-line" />
+                  </g>
+                  <g class="grounding-drag" opacity="0">
+                    <path class="grounding-edge-halo" />
+                    <path class="grounding-drag-line" />
+                  </g>
+                  <g class="grounding-focus" opacity="0">
+                    <circle class="grounding-focus-halo" />
+                    <circle class="grounding-focus-ring" />
+                    <circle r="1.6" class="grounding-focus-dot" />
+                  </g>
+                  <g class="method-hand" opacity="0">
+                      <path d="M-7 54c-5-10-12-15-15-21-1-3 1-6 4-6 5 0 9 5 13 8V7c0-5 2-8 6-8s6 3 6 8v15-3c0-4 7-5 9-1l2 5c0-5 7-5 9-1l2 6c1-3 7-3 9 1 3 5 2 13 1 20-1 7-5 12-6 17H-3Z" fill="#fffbf1" stroke="#25323e" stroke-width="2.5" />
+                      <path d="M-5 62h40v17H-5Z" fill="#324c61" stroke="#25323e" stroke-width="2.5" />
+                      <path d="M26 70h2" stroke="#f9f3e8" stroke-width="2.5" />
+                    </g>
+                </svg>
+              </div>
+            </div>
+            <div class="inspector">
+              <div class="think-block">
+                <div class="grounding-card-label">
+                  <span class="tiny">Think <span class="reasoning-scope">· Which bus?</span></span>
+                  <span class="grounding-thinking" aria-hidden="true"><i></i><i></i><i></i></span>
+                </div>
+                <p id="thinking">The distant bus looks partly out of frame.</p>
+              </div>
+              <div class="token-block">
+                <span class="tiny">Action</span>
+                <div class="grounding-action">
+                  <span id="paper-operation">—</span>
+                  <span id="paper-purpose"></span>
+                </div>
+                <code id="action-token" hidden>—</code>
+              </div>
+              <div class="scoreline">
+                <span>IoU</span>
+                <span class="score-values">
+                  <strong id="score">—</strong>
+                  <span class="score-change" hidden id="score-change"></span>
+                </span>
+              </div>
+              <div aria-hidden="true" class="iou-meter"><i></i></div>
+            </div>
+
+
+          </div>
+
+          <ol class="grounding-steps" aria-label="Grounding demonstration steps">
+            <li>Propose</li>
+            <li>Delete</li>
+            <li>Add</li>
+            <li>Move 1</li>
+            <li>Move 2</li>
+            <li>Verify</li>
+          </ol>
+        </div>
+      </section>
+      <section class="wrap method" id="method" aria-labelledby="method-title">
+        <div class="method-heading">
+          <div>
+            <span class="kicker"><i></i>Method</span>
+            <h2 id="method-title">Reasoning that shapes coordinates.</h2>
+          </div>
+        </div>
+        <p class="method-summary">From one image encoding, ThinkLoc reasons about which object to select, which edge to move, and when to stop.</p>
+        <figure class="method-data" id="method-fig-9">
+          <figcaption>
+            <span class="kicker"><i></i>Training data</span>
+            <h3>Geometric knowledge seeding</h3>
+            <p>Box annotations become verified training trajectories covering different errors, difficulty levels, target scales, and localization tasks.</p>
+          </figcaption>
+          <div class="training-frame seed-player">
+            <div class="seed-overview">
+              <div class="seed-camera">
+                <img loading="lazy" decoding="async" width="2042" height="681" src="assets/figures/figure9.svg" alt="Four groups of training examples cover error types, correction difficulty, target granularity, and localization tasks.">
+              </div>
+            </div>
+            <div class="training-footer coverage-footer">
+              <p class="coverage-caption"><strong>Dataset coverage</strong> <span>From finding the target to checking its final box.</span></p>
+              <div class="training-tools">
+                <button class="seed-toggle" type="button" aria-label="Pause dataset tour" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+                <a href="assets/figures/figure9.pdf" target="_blank" rel="noopener" aria-label="Open the full-resolution seeding figure" title="Full-resolution figure"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.5"/><path d="m10.2 10.2 3.7 3.7M4.5 6.8h4.6M6.8 4.5v4.6"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <figure class="training-flow" id="method-fig-5" aria-labelledby="flow-title">
+          <figcaption>
+            <h3 id="flow-title">Edge-Evidence Relative Policy Optimization (E²RPO)</h3>
+            <p>After seeding, E²RPO rewards the response as a whole and credits actions for geometric progress. Masked replay tests which actions relied on interior or boundary evidence.</p>
+          </figcaption>
+          <div class="training-frame">
+            <div class="training-art" role="img" aria-label="E²RPO training diagram. Signals follow the original arrows. Response credit and action credit meet at the policy update.">
+              <img loading="lazy" decoding="async" src="assets/figures/figure5.svg" width="860.5122" height="321.469" alt="">
+              <svg xmlns="http://www.w3.org/2000/svg" class="training-signals" aria-hidden="true" viewBox="0 0 860.5122 321.469" pointer-events="none">
+  <g>
+    <animate id="e2rpo-cycle" attributeName="opacity" values="1;1" dur="25s" begin="0s;e2rpo-cycle.end"/>
+  </g>
+  <g transform="matrix(0.019167521857344633 0 0 0.019163455396549418 -44.36530623612288 -227.98991265454057)">
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0690;0.8621;1" begin="e2rpo-cycle.begin+1.050s" dur="1.160s" fill="remove"/>
+      <path d="M 8750,16113 L 8945,16113 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.53333;1" begin="e2rpo-cycle.begin+1.050s" dur="0.900s" fill="freeze"/>
+      </path>
+      <path d="M 8750,16113 L 8945,16113 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.53333;1" begin="e2rpo-cycle.begin+1.050s" dur="0.900s" fill="freeze"/>
+      </path>
+      <path d="M 8750,16113 L 8945,16113 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.53333;1" begin="e2rpo-cycle.begin+1.050s" dur="0.900s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 8750,16113 L 8945,16113 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.41379;1" begin="e2rpo-cycle.begin+1.050s" dur="1.160s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.1290;0.7419;1" begin="e2rpo-cycle.begin+2.380s" dur="0.620s" fill="remove"/>
+      <path d="M 11797,15840 L 12188,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.76923;1" begin="e2rpo-cycle.begin+2.380s" dur="0.520s" fill="freeze"/>
+      </path>
+      <path d="M 11797,15840 L 12188,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.76923;1" begin="e2rpo-cycle.begin+2.380s" dur="0.520s" fill="freeze"/>
+      </path>
+      <path d="M 11797,15840 L 12188,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.76923;1" begin="e2rpo-cycle.begin+2.380s" dur="0.520s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 11797,15840 L 12188,15840 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.64516;1" begin="e2rpo-cycle.begin+2.380s" dur="0.620s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0476;0.9048;1" begin="e2rpo-cycle.begin+2.780s" dur="1.680s" fill="remove"/>
+      <path d="M 12186,15841 L 12186,13770 C 12186,13575 12342,13458 12615,13458 L 13202,13458 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <path d="M 12186,15841 L 12186,13770 C 12186,13575 12342,13458 12615,13458 L 13202,13458 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <path d="M 12186,15841 L 12186,13770 C 12186,13575 12342,13458 12615,13458 L 13202,13458 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 12186,15841 L 12186,13770 C 12186,13575 12342,13458 12615,13458 L 13202,13458 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.59524;1" begin="e2rpo-cycle.begin+2.780s" dur="1.680s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0476;0.9048;1" begin="e2rpo-cycle.begin+2.780s" dur="1.680s" fill="remove"/>
+      <path d="M 12186,15840 L 13202,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <path d="M 12186,15840 L 13202,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <path d="M 12186,15840 L 13202,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 12186,15840 L 13202,15840 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.59524;1" begin="e2rpo-cycle.begin+2.780s" dur="1.680s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0476;0.9048;1" begin="e2rpo-cycle.begin+2.780s" dur="1.680s" fill="remove"/>
+      <path d="M 12186,15840 L 12186,18028 C 12186,18223 12342,18302 12615,18302 L 13202,18302 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <path d="M 12186,15840 L 12186,18028 C 12186,18223 12342,18302 12615,18302 L 13202,18302 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <path d="M 12186,15840 L 12186,18028 C 12186,18223 12342,18302 12615,18302 L 13202,18302 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.70423;1" begin="e2rpo-cycle.begin+2.780s" dur="1.420s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 12186,15840 L 12186,18028 C 12186,18223 12342,18302 12615,18302 L 13202,18302 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.59524;1" begin="e2rpo-cycle.begin+2.780s" dur="1.680s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0645;0.8710;1" begin="e2rpo-cycle.begin+5.000s" dur="1.240s" fill="remove"/>
+      <path d="M 22461,15840 L 22852,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.57143;1" begin="e2rpo-cycle.begin+5.000s" dur="0.980s" fill="freeze"/>
+      </path>
+      <path d="M 22461,15840 L 22852,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.57143;1" begin="e2rpo-cycle.begin+5.000s" dur="0.980s" fill="freeze"/>
+      </path>
+      <path d="M 22461,15840 L 22852,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.57143;1" begin="e2rpo-cycle.begin+5.000s" dur="0.980s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 22461,15840 L 22852,15840 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.45161;1" begin="e2rpo-cycle.begin+5.000s" dur="1.240s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0667;0.8667;1" begin="e2rpo-cycle.begin+6.350s" dur="1.200s" fill="remove"/>
+      <path d="M 26874,15840 L 27226,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.55319;1" begin="e2rpo-cycle.begin+6.350s" dur="0.940s" fill="freeze"/>
+      </path>
+      <path d="M 26874,15840 L 27226,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.55319;1" begin="e2rpo-cycle.begin+6.350s" dur="0.940s" fill="freeze"/>
+      </path>
+      <path d="M 26874,15840 L 27226,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.55319;1" begin="e2rpo-cycle.begin+6.350s" dur="0.940s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 26874,15840 L 27226,15840 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.43333;1" begin="e2rpo-cycle.begin+6.350s" dur="1.200s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0606;0.8788;1" begin="e2rpo-cycle.begin+7.350s" dur="1.320s" fill="remove"/>
+      <path d="M 28398,15840 L 29179,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.60377;1" begin="e2rpo-cycle.begin+7.350s" dur="1.060s" fill="freeze"/>
+      </path>
+      <path d="M 28398,15840 L 29179,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.60377;1" begin="e2rpo-cycle.begin+7.350s" dur="1.060s" fill="freeze"/>
+      </path>
+      <path d="M 28398,15840 L 29179,15840 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.60377;1" begin="e2rpo-cycle.begin+7.350s" dur="1.060s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 28398,15840 L 29179,15840 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.48485;1" begin="e2rpo-cycle.begin+7.350s" dur="1.320s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0523;0.8954;1" begin="e2rpo-cycle.begin+8.450s" dur="1.530s" fill="remove"/>
+      <path d="M 30428,15683 L 32108,15683 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.66929;1" begin="e2rpo-cycle.begin+8.450s" dur="1.270s" fill="freeze"/>
+      </path>
+      <path d="M 30428,15683 L 32108,15683 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.66929;1" begin="e2rpo-cycle.begin+8.450s" dur="1.270s" fill="freeze"/>
+      </path>
+      <path d="M 30428,15683 L 32108,15683 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.66929;1" begin="e2rpo-cycle.begin+8.450s" dur="1.270s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 30428,15683 L 32108,15683 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.55556;1" begin="e2rpo-cycle.begin+8.450s" dur="1.530s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0329;0.9342;1" begin="e2rpo-cycle.begin+9.750s" dur="2.430s" fill="remove"/>
+      <path d="M 26836,17560 L 26953,17560 C 27109,17560 27187,17677 27187,17833 L 27187,19825 C 27187,19981 27304,20059 27500,20059 L 35469,20059 35469,20255 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.80645;1" begin="e2rpo-cycle.begin+9.750s" dur="2.170s" fill="freeze"/>
+      </path>
+      <path d="M 26836,17560 L 26953,17560 C 27109,17560 27187,17677 27187,17833 L 27187,19825 C 27187,19981 27304,20059 27500,20059 L 35469,20059 35469,20255 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.80645;1" begin="e2rpo-cycle.begin+9.750s" dur="2.170s" fill="freeze"/>
+      </path>
+      <path d="M 26836,17560 L 26953,17560 C 27109,17560 27187,17677 27187,17833 L 27187,19825 C 27187,19981 27304,20059 27500,20059 L 35469,20059 35469,20255 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.80645;1" begin="e2rpo-cycle.begin+9.750s" dur="2.170s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 26836,17560 L 26953,17560 C 27109,17560 27187,17677 27187,17833 L 27187,19825 C 27187,19981 27304,20059 27500,20059 L 35469,20059 35469,20255 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.72016;1" begin="e2rpo-cycle.begin+9.750s" dur="2.430s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0506;0.8987;1" begin="e2rpo-cycle.begin+10.850s" dur="1.580s" fill="remove"/>
+      <path d="M 27148,22989 L 27343,22989 C 27499,22989 27577,23106 27577,23262 L 27577,27520 C 27577,27676 27694,27794 27890,27794 L 33437,27794 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.91892;1" begin="e2rpo-cycle.begin+10.850s" dur="1.480s" fill="freeze"/>
+      </path>
+      <path d="M 27148,22989 L 27343,22989 C 27499,22989 27577,23106 27577,23262 L 27577,27520 C 27577,27676 27694,27794 27890,27794 L 33437,27794 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.91892;1" begin="e2rpo-cycle.begin+10.850s" dur="1.480s" fill="freeze"/>
+      </path>
+      <path d="M 27148,22989 L 27343,22989 C 27499,22989 27577,23106 27577,23262 L 27577,27520 C 27577,27676 27694,27794 27890,27794 L 33437,27794 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.91892;1" begin="e2rpo-cycle.begin+10.850s" dur="1.480s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 27148,22989 L 27343,22989 C 27499,22989 27577,23106 27577,23262 L 27577,27520 C 27577,27676 27694,27794 27890,27794 L 33437,27794 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.86076;1" begin="e2rpo-cycle.begin+10.850s" dur="1.580s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0488;0.9024;1" begin="e2rpo-cycle.begin+12.210s" dur="1.640s" fill="remove"/>
+      <path d="M 33398,27793 L 33632,27793 C 33905,27793 34022,27636 34022,27363 L 34022,24433 34335,24433 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.69565;1" begin="e2rpo-cycle.begin+12.210s" dur="1.380s" fill="freeze"/>
+      </path>
+      <path d="M 33398,27793 L 33632,27793 C 33905,27793 34022,27636 34022,27363 L 34022,24433 34335,24433 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.69565;1" begin="e2rpo-cycle.begin+12.210s" dur="1.380s" fill="freeze"/>
+      </path>
+      <path d="M 33398,27793 L 33632,27793 C 33905,27793 34022,27636 34022,27363 L 34022,24433 34335,24433 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.69565;1" begin="e2rpo-cycle.begin+12.210s" dur="1.380s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 33398,27793 L 33632,27793 C 33905,27793 34022,27636 34022,27363 L 34022,24433 34335,24433 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.58537;1" begin="e2rpo-cycle.begin+12.210s" dur="1.640s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0769;0.8462;1" begin="e2rpo-cycle.begin+12.180s" dur="1.040s" fill="remove"/>
+      <path d="M 32928,22989 L 33631,22989 C 33904,22989 34022,23145 34022,23418 L 34022,24434 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.87234;1" begin="e2rpo-cycle.begin+12.180s" dur="0.940s" fill="freeze"/>
+      </path>
+      <path d="M 32928,22989 L 33631,22989 C 33904,22989 34022,23145 34022,23418 L 34022,24434 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.87234;1" begin="e2rpo-cycle.begin+12.180s" dur="0.940s" fill="freeze"/>
+      </path>
+      <path d="M 32928,22989 L 33631,22989 C 33904,22989 34022,23145 34022,23418 L 34022,24434 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.87234;1" begin="e2rpo-cycle.begin+12.180s" dur="0.940s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 32928,22989 L 33631,22989 C 33904,22989 34022,23145 34022,23418 L 34022,24434 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.78846;1" begin="e2rpo-cycle.begin+12.180s" dur="1.040s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0571;0.8857;1" begin="e2rpo-cycle.begin+13.860s" dur="1.400s" fill="remove"/>
+      <path d="M 36483,24316 L 37225,24316 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.63158;1" begin="e2rpo-cycle.begin+13.860s" dur="1.140s" fill="freeze"/>
+      </path>
+      <path d="M 36483,24316 L 37225,24316 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.63158;1" begin="e2rpo-cycle.begin+13.860s" dur="1.140s" fill="freeze"/>
+      </path>
+      <path d="M 36483,24316 L 37225,24316 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.63158;1" begin="e2rpo-cycle.begin+13.860s" dur="1.140s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 36483,24316 L 37225,24316 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.51429;1" begin="e2rpo-cycle.begin+13.860s" dur="1.400s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0449;0.9101;1" begin="e2rpo-cycle.begin+15.150s" dur="1.780s" fill="remove"/>
+      <path d="M 37889,21231 L 39569,21231 " fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.72368;1" begin="e2rpo-cycle.begin+15.150s" dur="1.520s" fill="freeze"/>
+      </path>
+      <path d="M 37889,21231 L 39569,21231 " fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.72368;1" begin="e2rpo-cycle.begin+15.150s" dur="1.520s" fill="freeze"/>
+      </path>
+      <path d="M 37889,21231 L 39569,21231 " fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.72368;1" begin="e2rpo-cycle.begin+15.150s" dur="1.520s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 37889,21231 L 39569,21231 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.61798;1" begin="e2rpo-cycle.begin+15.150s" dur="1.780s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(177,132,50)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0449;0.9101;1" begin="e2rpo-cycle.begin+15.150s" dur="1.780s" fill="remove"/>
+      <path d="M 40623,25880 L 40623,22247 " fill="none" stroke="rgb(177,132,50)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.72368;1" begin="e2rpo-cycle.begin+15.150s" dur="1.520s" fill="freeze"/>
+      </path>
+      <path d="M 40623,25880 L 40623,22247 " fill="none" stroke="rgb(177,132,50)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.72368;1" begin="e2rpo-cycle.begin+15.150s" dur="1.520s" fill="freeze"/>
+      </path>
+      <path d="M 40623,25880 L 40623,22247 " fill="none" stroke="rgb(177,132,50)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.72368;1" begin="e2rpo-cycle.begin+15.150s" dur="1.520s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 40623,25880 L 40623,22247 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.61798;1" begin="e2rpo-cycle.begin+15.150s" dur="1.780s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(177,132,50)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0437;0.9126;1" begin="e2rpo-cycle.begin+17.050s" dur="1.830s" fill="remove"/>
+      <path d="M 40623,20020 L 40623,19043 C 40623,18887 40505,18770 40310,18770 L 39255,18770 C 39060,18770 38943,18652 38943,18457 L 38943,18106 " fill="none" stroke="rgb(177,132,50)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.73248;1" begin="e2rpo-cycle.begin+17.050s" dur="1.570s" fill="freeze"/>
+      </path>
+      <path d="M 40623,20020 L 40623,19043 C 40623,18887 40505,18770 40310,18770 L 39255,18770 C 39060,18770 38943,18652 38943,18457 L 38943,18106 " fill="none" stroke="rgb(177,132,50)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.73248;1" begin="e2rpo-cycle.begin+17.050s" dur="1.570s" fill="freeze"/>
+      </path>
+      <path d="M 40623,20020 L 40623,19043 C 40623,18887 40505,18770 40310,18770 L 39255,18770 C 39060,18770 38943,18652 38943,18457 L 38943,18106 " fill="none" stroke="rgb(177,132,50)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.73248;1" begin="e2rpo-cycle.begin+17.050s" dur="1.570s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 40623,20020 L 40623,19043 C 40623,18887 40505,18770 40310,18770 L 39255,18770 C 39060,18770 38943,18652 38943,18457 L 38943,18106 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.62842;1" begin="e2rpo-cycle.begin+17.050s" dur="1.830s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(83,140,184)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0222;0.9306;1" begin="e2rpo-cycle.begin+19.400s" dur="3.600s" fill="remove"/>
+      <path d="M 45780,15646 L 46092,15646 C 46365,15646 46483,15802 46483,16075 L 46483,17170 C 46483,17443 46326,17560 46053,17560 L 45546,17560 " fill="none" stroke="rgb(83,140,184)" opacity="0.26" stroke-width="193" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.84559;1" begin="e2rpo-cycle.begin+19.400s" dur="2.720s" fill="freeze"/>
+      </path>
+      <path d="M 45780,15646 L 46092,15646 C 46365,15646 46483,15802 46483,16075 L 46483,17170 C 46483,17443 46326,17560 46053,17560 L 45546,17560 " fill="none" stroke="rgb(83,140,184)" opacity="0.5" stroke-width="262" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.84559;1" begin="e2rpo-cycle.begin+19.400s" dur="2.720s" fill="freeze"/>
+      </path>
+      <path d="M 45780,15646 L 46092,15646 C 46365,15646 46483,15802 46483,16075 L 46483,17170 C 46483,17443 46326,17560 46053,17560 L 45546,17560 " fill="none" stroke="rgb(83,140,184)" opacity="0.86" stroke-width="317" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.84559;1" begin="e2rpo-cycle.begin+19.400s" dur="2.720s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="388.5" opacity=".19"/>
+        <circle r="210"/>
+        <circle r="69.3" fill="white" opacity=".93"/>
+        <animateMotion path="M 45780,15646 L 46092,15646 C 46365,15646 46483,15802 46483,16075 L 46483,17170 C 46483,17443 46326,17560 46053,17560 L 45546,17560 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.63889;1" begin="e2rpo-cycle.begin+19.400s" dur="3.600s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(177,132,50)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.0222;0.9306;1" begin="e2rpo-cycle.begin+19.400s" dur="3.600s" fill="remove"/>
+      <path d="M 41210,17363 L 43515,17363 " fill="none" stroke="rgb(177,132,50)" opacity="0.26" stroke-width="193" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.84559;1" begin="e2rpo-cycle.begin+19.400s" dur="2.720s" fill="freeze"/>
+      </path>
+      <path d="M 41210,17363 L 43515,17363 " fill="none" stroke="rgb(177,132,50)" opacity="0.5" stroke-width="262" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.84559;1" begin="e2rpo-cycle.begin+19.400s" dur="2.720s" fill="freeze"/>
+      </path>
+      <path d="M 41210,17363 L 43515,17363 " fill="none" stroke="rgb(177,132,50)" opacity="0.86" stroke-width="317" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.84559;1" begin="e2rpo-cycle.begin+19.400s" dur="2.720s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="388.5" opacity=".19"/>
+        <circle r="210"/>
+        <circle r="69.3" fill="white" opacity=".93"/>
+        <animateMotion path="M 41210,17363 L 43515,17363 " calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.63889;1" begin="e2rpo-cycle.begin+19.400s" dur="3.600s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="rgb(69,89,107)">
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.2051;0.5897;1" begin="e2rpo-cycle.begin+13.000s" dur="0.390s" fill="remove"/>
+      <path d="M 34022,24433 L 34335,24433" fill="none" stroke="rgb(69,89,107)" opacity="0.26" stroke-width="140" stroke-linecap="round" pathLength="1" stroke-dasharray="0.66 3" stroke-dashoffset="0.66">
+        <animate attributeName="stroke-dashoffset" values="0.66;-0.33999999999999997;-1" keyTimes="0;0.58621;1" begin="e2rpo-cycle.begin+13.000s" dur="0.290s" fill="freeze"/>
+      </path>
+      <path d="M 34022,24433 L 34335,24433" fill="none" stroke="rgb(69,89,107)" opacity="0.5" stroke-width="190" stroke-linecap="round" pathLength="1" stroke-dasharray="0.4 3" stroke-dashoffset="0.4">
+        <animate attributeName="stroke-dashoffset" values="0.4;-0.6;-1" keyTimes="0;0.58621;1" begin="e2rpo-cycle.begin+13.000s" dur="0.290s" fill="freeze"/>
+      </path>
+      <path d="M 34022,24433 L 34335,24433" fill="none" stroke="rgb(69,89,107)" opacity="0.86" stroke-width="230" stroke-linecap="round" pathLength="1" stroke-dasharray="0.17 3" stroke-dashoffset="0.17">
+        <animate attributeName="stroke-dashoffset" values="0.17;-0.83;-1" keyTimes="0;0.58621;1" begin="e2rpo-cycle.begin+13.000s" dur="0.290s" fill="freeze"/>
+      </path>
+      <g>
+        <circle r="281.2" opacity=".19"/>
+        <circle r="152"/>
+        <circle r="50.160000000000004" fill="white" opacity=".93"/>
+        <animateMotion path="M 34022,24433 L 34335,24433" calcMode="linear" keyPoints="0;1;1" keyTimes="0;0.43590;1" begin="e2rpo-cycle.begin+13.000s" dur="0.390s" fill="remove"/>
+      </g>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#45596b" fill-opacity=".055" x="4116" y="12687" width="3380" height="3376" rx="80"/>
+      <rect fill="#45596b" fill-opacity=".055" x="4070" y="17140" width="2650" height="1270" rx="160"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+0.150s" dur="1.120s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#b18432" stroke-width="93" stroke-linejoin="round">
+      <path d="M 9061,14747 L 9061,14747 C 9061,14678 9079,14611 9113,14552 9148,14492 9197,14443 9256,14409 9316,14374 9383,14356 9452,14356 L 11326,14357 11326,14357 C 11395,14357 11462,14375 11521,14409 11581,14444 11630,14493 11664,14552 11699,14612 11717,14679 11717,14748 L 11717,14748 11717,16935 11717,16935 C 11717,17004 11699,17071 11665,17130 11630,17190 11581,17239 11522,17273 11462,17308 11395,17326 11326,17326 L 9451,17326 9451,17326 C 9382,17326 9315,17308 9256,17274 9196,17239 9147,17190 9113,17131 9078,17071 9060,17004 9060,16935 L 9061,14747 Z " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+1.530s" dur="1.100s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#45596b" fill-opacity=".055" x="13325" y="12840" width="9250" height="1230" rx="210"/>
+      <rect fill="#45596b" fill-opacity=".055" x="13325" y="15225" width="9250" height="1230" rx="210"/>
+      <rect fill="#45596b" fill-opacity=".055" x="13325" y="17675" width="9250" height="1230" rx="210"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+3.780s" dur="1.460s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#538cb8" stroke-width="93" stroke-linejoin="round">
+      <path d="M 23006,14043 L 23006,14043 C 23006,13968 23026,13893 23064,13828 23101,13763 23156,13709 23221,13671 23286,13633 23360,13613 23436,13613 L 26326,13614 26326,13614 C 26401,13614 26476,13634 26541,13672 26606,13709 26660,13764 26698,13829 26736,13894 26756,13968 26756,14044 L 26756,14044 26756,17246 26756,17246 C 26756,17321 26736,17396 26698,17461 26661,17526 26606,17580 26541,17618 26476,17656 26402,17676 26326,17676 L 23435,17676 23435,17676 C 23360,17676 23285,17656 23220,17618 23155,17581 23101,17526 23063,17461 23025,17396 23005,17322 23005,17246 L 23006,14043 Z " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+5.560s" dur="1.270s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <path d="M 27343,13028 L 27343,13028 C 27343,13014 27347,13001 27353,12989 27360,12977 27370,12967 27382,12960 27394,12954 27407,12950 27421,12950 L 28201,12950 28201,12950 C 28215,12950 28228,12954 28240,12960 28252,12967 28262,12977 28269,12989 28275,13001 28279,13014 28279,13028 L 28279,13028 28280,13848 28280,13848 C 28280,13862 28276,13875 28270,13887 28263,13899 28253,13909 28241,13916 28229,13922 28216,13926 28202,13926 L 27421,13927 27421,13927 C 27407,13927 27394,13923 27382,13917 27370,13910 27360,13900 27353,13888 27347,13876 27343,13863 27343,13849 L 27343,13028 Z " stroke-linecap="round"/>
+      <path d="M 27343,15450 L 27343,15450 C 27343,15436 27347,15423 27353,15411 27360,15399 27370,15389 27382,15382 27394,15376 27407,15372 27421,15372 L 28201,15372 28201,15372 C 28215,15372 28228,15376 28240,15382 28252,15389 28262,15399 28269,15411 28275,15423 28279,15436 28279,15450 L 28279,15450 28280,16270 28280,16270 C 28280,16284 28276,16297 28270,16309 28263,16321 28253,16331 28241,16338 28229,16344 28216,16348 28202,16348 L 27421,16349 27421,16349 C 27407,16349 27394,16345 27382,16339 27370,16332 27360,16322 27353,16310 27347,16298 27343,16285 27343,16271 L 27343,15450 Z " stroke-linecap="round"/>
+      <path d="M 27343,17872 L 27343,17872 C 27343,17858 27347,17845 27353,17833 27360,17821 27370,17811 27382,17804 27394,17798 27407,17794 27421,17794 L 28201,17794 28201,17794 C 28215,17794 28228,17798 28240,17804 28252,17811 28262,17821 28269,17833 28275,17845 28279,17858 28279,17872 L 28279,17872 28280,18692 28280,18692 C 28280,18706 28276,18719 28270,18731 28263,18743 28253,18753 28241,18760 28229,18766 28216,18770 28202,18770 L 27421,18771 27421,18771 C 27407,18771 27394,18767 27382,18761 27370,18754 27360,18744 27353,18732 27347,18720 27343,18707 27343,18693 L 27343,17872 Z " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+6.870s" dur="1.120s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <path d="M 29296,13028 L 29296,13028 C 29296,13014 29300,13001 29306,12989 29313,12977 29323,12967 29335,12960 29347,12954 29360,12950 29374,12950 L 30154,12950 30154,12950 C 30168,12950 30181,12954 30193,12960 30205,12967 30215,12977 30222,12989 30228,13001 30232,13014 30232,13028 L 30232,13028 30233,13848 30233,13848 C 30233,13862 30229,13875 30223,13887 30216,13899 30206,13909 30194,13916 30182,13922 30169,13926 30155,13926 L 29374,13927 29374,13927 C 29360,13927 29347,13923 29335,13917 29323,13910 29313,13900 29306,13888 29300,13876 29296,13863 29296,13849 L 29296,13028 Z " stroke-linecap="round"/>
+      <path d="M 29296,15450 L 29296,15450 C 29296,15436 29300,15423 29306,15411 29313,15399 29323,15389 29335,15382 29347,15376 29360,15372 29374,15372 L 30154,15372 30154,15372 C 30168,15372 30181,15376 30193,15382 30205,15389 30215,15399 30222,15411 30228,15423 30232,15436 30232,15450 L 30232,15450 30233,16270 30233,16270 C 30233,16284 30229,16297 30223,16309 30216,16321 30206,16331 30194,16338 30182,16344 30169,16348 30155,16348 L 29374,16349 29374,16349 C 29360,16349 29347,16345 29335,16339 29323,16332 29313,16322 29306,16310 29300,16298 29296,16285 29296,16271 L 29296,15450 Z " stroke-linecap="round"/>
+      <path d="M 29296,17872 L 29296,17872 C 29296,17858 29300,17845 29306,17833 29313,17821 29323,17811 29335,17804 29347,17798 29360,17794 29374,17794 L 30154,17794 30154,17794 C 30168,17794 30181,17798 30193,17804 30205,17811 30215,17821 30222,17833 30228,17845 30232,17858 30232,17872 L 30232,17872 30233,18692 30233,18692 C 30233,18706 30229,18719 30223,18731 30216,18743 30206,18753 30194,18760 30182,18766 30169,18770 30155,18770 L 29374,18771 29374,18771 C 29360,18771 29347,18767 29335,18761 29323,18754 29313,18744 29306,18732 29300,18720 29296,18707 29296,18693 L 29296,17872 Z " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+7.990s" dur="1.120s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#538cb8" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#538cb8" fill-opacity=".055" x="32270" y="15065" width="13330" height="1230" rx="180"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+9.300s" dur="1.250s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#45596b" fill-opacity=".055" x="22045" y="20505" width="4970" height="4970" rx="70"/>
+      <rect fill="#45596b" fill-opacity=".055" x="27825" y="20505" width="4970" height="4970" rx="70"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+10.050s" dur="1.650s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#45596b" fill-opacity=".055" x="33770" y="20270" width="3500" height="2080" rx="190"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+11.500s" dur="1.150s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#b18432" stroke-width="93" stroke-linejoin="round">
+      <path d="M 34570,23692 L 34570,23692 C 34570,23644 34583,23597 34607,23555 34631,23514 34665,23479 34707,23455 34748,23431 34795,23419 34843,23419 L 36015,23419 36015,23419 C 36063,23419 36110,23432 36152,23456 36193,23480 36228,23514 36252,23556 36276,23597 36288,23644 36288,23692 L 36288,23692 36289,24864 36289,24864 C 36289,24912 36276,24959 36252,25001 36228,25042 36194,25077 36152,25101 36111,25125 36064,25137 36016,25137 L 34843,25138 34843,25138 C 34795,25138 34748,25125 34706,25101 34665,25077 34630,25043 34606,25001 34582,24960 34570,24913 34570,24865 L 34570,23692 Z " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+13.170s" dur="1.240s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#45596b" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#45596b" fill-opacity=".055" x="37010" y="22200" width="3100" height="3350" rx="180"/>
+      <rect fill="#45596b" fill-opacity=".055" x="40930" y="22200" width="3100" height="3350" rx="180"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+14.580s" dur="1.120s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#b18432" stroke-width="93" stroke-linejoin="round">
+      <path d="M 40389,20216 L 40896,20216 40896,20606 41639,22013 39647,22013 40389,20606 40389,20216 Z " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+16.250s" dur="1.220s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#b18432" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#b18432" fill-opacity=".055" x="36890" y="16820" width="4220" height="1100" rx="140"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+18.200s" dur="1.600s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#538cb8" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#538cb8" fill-opacity=".055" x="32270" y="15065" width="13330" height="1230" rx="180"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+18.650s" dur="1.100s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#b18432" stroke-width="93" stroke-linejoin="round">
+      <path d="M 43748,17247 C 43748,16739 44060,16388 44529,16388 44919,16388 45192,16583 45310,16856 " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+21.700s" dur="2.700s" fill="remove"/>
+    </g>
+    <g opacity="0" fill="none" stroke="#538cb8" stroke-width="93" stroke-linejoin="round">
+      <path d="M 45389,17482 C 45310,17911 44998,18185 44607,18185 44216,18185 43904,17989 43787,17677 " stroke-linecap="round"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+21.700s" dur="2.700s" fill="remove"/>
+    </g>
+    <circle cx="44576" cy="17306" r="240" fill="none" stroke="#538cb8" stroke-width="95" opacity="0">
+      <animate attributeName="r" values="240;1180" begin="e2rpo-cycle.begin+21.700s" dur="1.020s" fill="remove"/>
+      <animate attributeName="opacity" values="0;.83;0" keyTimes="0;.17;1" begin="e2rpo-cycle.begin+21.700s" dur="1.020s" fill="remove"/>
+    </circle>
+    <circle cx="44576" cy="17306" r="420" fill="none" stroke="#b18432" stroke-width="95" opacity="0">
+      <animate attributeName="r" values="420;1180" begin="e2rpo-cycle.begin+21.820s" dur="1.020s" fill="remove"/>
+      <animate attributeName="opacity" values="0;.83;0" keyTimes="0;.17;1" begin="e2rpo-cycle.begin+21.820s" dur="1.020s" fill="remove"/>
+    </circle>
+    <g opacity="0" fill="none" stroke="#538cb8" stroke-width="93" stroke-linejoin="round">
+      <rect fill="#538cb8" fill-opacity=".055" x="43250" y="16165" width="2900" height="4140" rx="650"/>
+      <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.13;.78;1" begin="e2rpo-cycle.begin+21.700s" dur="2.760s" fill="remove"/>
+    </g>
+  </g>
+</svg>
+            </div>
+            <div class="training-footer">
+              <p class="training-caption">Evidence and geometric credit guide the policy update.</p>
+              <div class="training-tools">
+                <button class="training-play" type="button" aria-label="Pause animation" hidden><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M4 3h3v10H4zm5 0h3v10H9z"/></svg></button>
+                <a href="assets/figures/e2rpo-flow.svg?v=reasoning-trails" target="_blank" rel="noopener" aria-label="Open full-size training diagram" title="Open full-size diagram"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6.8" cy="6.8" r="4.5"/><path d="m10.2 10.2 3.7 3.7M4.5 6.8h4.6M6.8 4.5v4.6"/></svg></a>
+              </div>
+            </div>
+          </div>
+        </figure>
+      </section>
+      <section class="wrap results" id="results">
+        <div class="method-heading">
+          <div>
+            <span class="kicker"><i></i>Results</span>
+            <h2>Precision with one image encoding.</h2>
+          </div>
+        </div>
+        <div class="numbers">
+          <article>
+            <strong>+6.5 <small>pts</small></strong>
+            <p>
+              Mean gain in Acc@0.9 across three datasets over Qwen2.5-VL-7B.
+            </p>
+          </article>
+          <article>
+            <strong>2.2 <small>steps</small></strong>
+            <p>
+              Average correction steps with geometric move tokens, compared with
+              4.2 using absolute coordinates on the RefCOCOg validation subset.
+            </p>
+          </article>
+          <article>
+            <strong>1.0 <small>image encoding</small></strong>
+            <p>
+              Mean visual encodings per RefCOCOg query for ThinkLoc-7B, versus 2.4 for
+              multi-turn grounding.
+            </p>
+          </article>
+        </div>
+        <div class="boundary-results">
+          <figure class="rec-figure">
+            <figcaption><h3>How often does the box fit tightly?</h3>
+              <p>Accuracy at IoU 0.9 (%), averaged over each dataset’s splits.</p></figcaption>
+            <div class="bar-legend"><span>Qwen2.5-VL-7B</span><span>ThinkLoc-7B</span></div>
+            <div class="rec-bars">
+              <div class="bar-pair" role="img" aria-label="RefCOCO: Qwen2.5-VL-7B 53.5 percent, ThinkLoc-7B 60.1 percent.">
+                <strong>RefCOCO</strong><div class="bar-tracks">
+                  <div class="rec-bar" style="--length:53.5%"><span>53.5</span></div>
+                  <div class="rec-bar ours" style="--length:60.1%"><span>60.1</span></div>
+                </div>
+              </div>
+              <div class="bar-pair" role="img" aria-label="RefCOCO+: Qwen2.5-VL-7B 49.6 percent, ThinkLoc-7B 56.4 percent.">
+                <strong>RefCOCO+</strong><div class="bar-tracks">
+                  <div class="rec-bar" style="--length:49.6%"><span>49.6</span></div>
+                  <div class="rec-bar ours" style="--length:56.4%"><span>56.4</span></div>
+                </div>
+              </div>
+              <div class="bar-pair" role="img" aria-label="RefCOCOg: Qwen2.5-VL-7B 52.0 percent, ThinkLoc-7B 58.2 percent.">
+                <strong>RefCOCOg</strong><div class="bar-tracks">
+                  <div class="rec-bar" style="--length:52.0%"><span>52.0</span></div>
+                  <div class="rec-bar ours" style="--length:58.2%"><span>58.2</span></div>
+                </div>
+              </div>
+            </div>
+          </figure>
+          <div class="boundary-context">
+            <h3>Beyond referring expressions</h3>
+            <div>
+              <h4>Robotic manipulation</h4>
+              <p class="transfer-score"><strong>88.0</strong> <span>gIoU</span></p>
+              <p>On RealVLG’s Similar split, ThinkLoc localizes objects among lookalikes, up <b>4.6 points</b> from RealVLG-R1 (83.4).</p>
+            </div>
+            <div>
+              <h4>Traffic-sign annotation</h4>
+              <p class="transfer-score"><strong>64.39</strong> <span>F1 at IoU 0.75</span></p>
+              <p>Across 2,805 road images, ThinkLoc gains <b>5.43 points</b> over the GRPO baseline (58.96) at this strict overlap threshold.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="traces" id="traces">
+        <div class="wrap">
+          <div class="opening">
+            <div>
+              <span class="kicker"><i></i>Action traces</span>
+              <h2>Reasoning in action.</h2>
+            </div>
+            <p>Follow the model’s reasoning as it switches to the intended person or brings the skier’s gear inside the box.</p>
+          </div>
+          <div class="case-grid">
+            <article class="case">
+              <header class="case-head">
+                <div>
+                  <h3>From player to observer</h3>
+                  <p>“A woman watching another woman wii.”</p>
+                </div>
+              </header>
+              <div class="trace-strip count-4">
+                <figure class="trace-frame" data-figure="12" data-step="0">
+                  <div class="trace-stage" data-verb="box">
+                    <img
+                      alt="A woman watching another woman wii."
+                      decoding="async"
+                      height="1200"
+                      loading="lazy"
+                      src="assets/traces/wii-full.jpg"
+                      width="1600"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 72.721%;
+                        top: 37.462%;
+                        width: 20.002%;
+                        height: 40.953%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i
+                        class="motion-box"
+                        style="
+                          left: 42.428%;
+                          top: 30.045%;
+                          width: 32.87%;
+                          height: 48.713%;
+                        "
+                      ></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>0</sub></span
+                      ><span> <strong>IoU 0.039</strong></span>
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0.039)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> The initial proposal selects the
+                      woman reaching out in the red sweater.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code
+                        >&lt;box&gt;<wbr />(273,145),(480,376)<wbr />&lt;/box&gt;</code
+                      >
+                    </p>
+                  </figcaption>
+                </figure>
+                <figure class="trace-frame" data-figure="12" data-step="1">
+                  <div class="trace-stage" data-verb="delete">
+                    <img
+                      alt="A woman watching another woman wii."
+                      decoding="async"
+                      height="1200"
+                      loading="lazy"
+                      src="assets/traces/wii-full.jpg"
+                      width="1600"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 72.721%;
+                        top: 37.462%;
+                        width: 20.002%;
+                        height: 40.953%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i class="motion-box" hidden="" style=""></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>1</sub></span
+                      ><span> <strong>No box</strong></span>
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> The query asks for the woman
+                      watching. Remove the box on the player.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code>&lt;delete&gt;</code>
+                    </p>
+                  </figcaption>
+                </figure>
+                <figure class="trace-frame" data-figure="12" data-step="2">
+                  <div class="trace-stage" data-verb="add">
+                    <img
+                      alt="A woman watching another woman wii."
+                      decoding="async"
+                      height="1200"
+                      loading="lazy"
+                      src="assets/traces/wii-full.jpg"
+                      width="1600"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 72.721%;
+                        top: 37.462%;
+                        width: 20.002%;
+                        height: 40.953%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i
+                        class="motion-box"
+                        style="
+                          left: 73.097%;
+                          top: 39.213%;
+                          width: 19.438%;
+                          height: 39.535%;
+                        "
+                      ></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>2</sub></span
+                      ><span
+                        ><span class="iou-delta up">New box</span>
+                        <strong>IoU 0.912</strong></span
+                      >
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0.912)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> Place a box on the woman in blue
+                      near the doorway.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code
+                        >&lt;add&gt;<wbr />&lt;box&gt;<wbr />&lt;|box_start|&gt;<wbr />(469,189),(590,376)<wbr />&lt;|box_end|&gt;<wbr />&lt;/box&gt;<wbr />&lt;/add&gt;</code
+                      >
+                    </p>
+                  </figcaption>
+                </figure>
+                <figure class="trace-frame" data-figure="12" data-step="3">
+                  <div class="trace-stage" data-verb="move">
+                    <img
+                      alt="A woman watching another woman wii."
+                      decoding="async"
+                      height="1200"
+                      loading="lazy"
+                      src="assets/traces/wii-full.jpg"
+                      width="1600"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 72.721%;
+                        top: 37.462%;
+                        width: 20.002%;
+                        height: 40.953%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i
+                        class="motion-box final"
+                        style="
+                          left: 72.659%;
+                          top: 37.378%;
+                          width: 20.251%;
+                          height: 41.37%;
+                        "
+                      ></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>3</sub></span
+                      ><span
+                        ><span class="iou-delta up">+0.075</span>
+                        <strong>IoU 0.987</strong></span
+                      >
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0.987)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> Raise the top edge and widen the
+                      box to fit the observer.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code
+                        >&lt;move&gt;<wbr />&lt;mv-4&gt;<wbr />&lt;mv-5&gt;<wbr />&lt;mv4&gt;<wbr />&lt;mv0&gt;<wbr />&lt;/move&gt;</code
+                      >
+                    </p>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="case-foot">
+                <p>
+                  <code>&lt;end&gt;</code> The model switches to the observer
+                  and reaches 0.987 IoU.
+                </p>
+              </div>
+            </article>
+            <article class="case">
+              <header class="case-head">
+                <div>
+                  <h3>Keeping the skier’s gear inside</h3>
+                  <p>“A man in a red shirt.”</p>
+                </div>
+              </header>
+              <div class="trace-strip count-3">
+                <figure class="trace-frame" data-figure="13" data-step="0">
+                  <div class="trace-stage" data-verb="box">
+                    <img
+                      alt="A man in a red shirt."
+                      decoding="async"
+                      height="1765"
+                      loading="lazy"
+                      src="assets/skier-1800.webp"
+                      width="2658"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 0.092%;
+                        top: 35.145%;
+                        width: 44.821%;
+                        height: 64.912%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i
+                        class="motion-box"
+                        style="
+                          left: 0.092%;
+                          top: 27.829%;
+                          width: 39.62%;
+                          height: 59.513%;
+                        "
+                      ></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>0</sub></span
+                      ><span> <strong>IoU 0.646</strong></span>
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0.646)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> The skier in red is on the left,
+                      carrying skis.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code
+                        >&lt;box&gt;<wbr />(0,233),(333,733)<wbr />&lt;/box&gt;</code
+                      >
+                    </p>
+                  </figcaption>
+                </figure>
+                <figure class="trace-frame" data-figure="13" data-step="1">
+                  <div class="trace-stage" data-verb="move">
+                    <img
+                      alt="A man in a red shirt."
+                      decoding="async"
+                      height="1765"
+                      loading="lazy"
+                      src="assets/skier-1800.webp"
+                      width="2658"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 0.092%;
+                        top: 35.145%;
+                        width: 44.821%;
+                        height: 64.912%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i
+                        class="motion-box"
+                        style="
+                          left: 0.097%;
+                          top: 33.55%;
+                          width: 43.418%;
+                          height: 65.216%;
+                        "
+                      ></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>1</sub></span
+                      ><span
+                        ><span class="iou-delta up">+0.281</span>
+                        <strong>IoU 0.927</strong></span
+                      >
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0.927)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> Adjust the top and bottom to
+                      include his headband and the arm holding the rope.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code
+                        >&lt;move&gt;<wbr />&lt;mv0&gt;<wbr />&lt;mv6&gt;<wbr />&lt;mv6&gt;<wbr />&lt;mv7&gt;<wbr />&lt;/move&gt;</code
+                      >
+                    </p>
+                  </figcaption>
+                </figure>
+                <figure class="trace-frame" data-figure="13" data-step="2">
+                  <div class="trace-stage" data-verb="move">
+                    <img
+                      alt="A man in a red shirt."
+                      decoding="async"
+                      height="1765"
+                      loading="lazy"
+                      src="assets/skier-1800.webp"
+                      width="2658"
+                    /><i
+                      aria-hidden="true"
+                      class="trace-truth"
+                      style="
+                        left: 0.092%;
+                        top: 35.145%;
+                        width: 44.821%;
+                        height: 64.912%;
+                      "
+                    ></i>
+                    <div aria-hidden="true" class="action-overlay">
+                      <i
+                        class="motion-box final"
+                        style="
+                          left: 0.097%;
+                          top: 35.11%;
+                          width: 44.463%;
+                          height: 64.947%;
+                        "
+                      ></i>
+                    </div>
+                  </div>
+                  <figcaption>
+                    <div class="frame-score">
+                      <span>B<sub>2</sub></span
+                      ><span
+                        ><span class="iou-delta up">+0.065</span>
+                        <strong>IoU 0.992</strong></span
+                      >
+                      <div aria-hidden="true" class="iou-meter">
+                        <i style="transform: scaleX(0.992)"></i>
+                      </div>
+                    </div>
+                    <p class="frame-think">
+                      <strong>Think</strong> Extend the right edge to include
+                      the orange jacket.
+                    </p>
+                    <p class="frame-command">
+                      <strong>Action</strong>
+                      <code
+                        >&lt;move&gt;<wbr />&lt;mv0&gt;<wbr />&lt;mv4&gt;<wbr />&lt;mv4&gt;<wbr />&lt;mv6&gt;<wbr />&lt;/move&gt;</code
+                      >
+                    </p>
+                  </figcaption>
+                </figure>
+              </div>
+              <div class="case-foot">
+                <p>
+                  <code>&lt;end&gt;</code>
+                  The final box includes the skier and his gear at 0.992 IoU.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap more-results" id="more-results" aria-labelledby="more-results-title">
+        <div class="qualitative-heading">
+          <div>
+            <span class="kicker"><i></i>More qualitative results</span>
+            <h2 id="more-results-title">One image encoding. Boxes the model can move.</h2>
+          </div>
+          <div class="qualitative-controls">
+            <div class="qualitative-pages" role="group" aria-label="Choose a case group"></div>
+            <button type="button" class="qualitative-motion" aria-label="Pause qualitative animations" title="Pause qualitative animations">Ⅱ</button>
+          </div>
+        </div>
+        <div class="qualitative-track" tabindex="0" aria-label="Qualitative examples. Swipe or use the left and right arrow keys to change groups."></div>
+        <template id="qualitative-tile">
+          <figure class="qualitative-stage">
+            <div class="qualitative-photo">
+              <img alt="" decoding="async" loading="lazy" />
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+                <rect class="qualitative-truth" />
+                <rect class="qualitative-ghost" opacity="0" />
+                <rect class="qualitative-box" />
+                <path class="qualitative-edges" opacity="0" />
+                <path class="qualitative-cross" opacity="0" />
+              </svg>
+              <code class="qualitative-action"></code>
+              <span class="qualitative-score">IoU <strong>—</strong></span>
+            </div>
+          </figure>
+        </template>
+      </section>
+      <section class="driving" id="driving">
+        <div class="wrap">
+          <div class="opening">
+            <div>
+              <span class="kicker"><i></i>Driving case study</span>
+              <h2>Separate nearby signs in clutter and low light.</h2>
+            </div>
+            <p>
+              In clutter and low light, nearby signs can be missed or merged
+              into one prediction. The close-ups show how Qwen3-VL and ThinkLoc
+              handle the same targets.
+            </p>
+          </div>
+          <div class="road-carousel">
+            <div class="road-controls">
+              <button type="button" class="road-prev" aria-label="Previous driving case">←</button>
+              <div class="road-pages" role="group" aria-label="Choose a driving case"></div>
+              <button type="button" class="road-next" aria-label="Next driving case">→</button>
+              <button type="button" class="road-motion" aria-label="Pause driving cases">Ⅱ</button>
+            </div>
+            <div class="road-progress" aria-hidden="true"><i></i></div>
+            <div class="road-track" tabindex="0" aria-label="Driving comparisons. Swipe or use the left and right arrow keys.">
+              <article class="road-pair">
+                <h3>Intersection signs</h3>
+                <div class="pair-grid">
+                  <figure>
+                    <figcaption><span class="model-dot qwen"></span>Qwen3-VL-32B</figcaption>
+                    <a href="assets/figure6/intersection-qwen.webp" target="_blank" rel="noopener">
+                      <img src="assets/figure6/intersection-qwen.webp" width="1377" height="858" loading="lazy" alt="Qwen3-VL-32B predictions and inset views for intersection signs" />
+                    </a>
+                  </figure>
+                  <figure>
+                    <figcaption><span class="model-dot thinkloc"></span>ThinkLoc</figcaption>
+                    <a href="assets/figure6/intersection-thinkloc.webp" target="_blank" rel="noopener">
+                      <img src="assets/figure6/intersection-thinkloc.webp" width="1377" height="858" loading="lazy" alt="ThinkLoc predictions and inset views for intersection signs" />
+                    </a>
+                  </figure>
+                </div>
+                <p class="pair-caption">ThinkLoc recovers signs at multiple distances, including the small signs highlighted in the insets.</p>
+              </article>
+              <article class="road-pair">
+                <h3>Overhead lane signs</h3>
+                <div class="pair-grid">
+                  <figure>
+                    <figcaption><span class="model-dot qwen"></span>Qwen3-VL-32B</figcaption>
+                    <a href="assets/figure6/lane-signs-qwen.webp" target="_blank" rel="noopener">
+                      <img src="assets/figure6/lane-signs-qwen.webp" width="1377" height="858" loading="lazy" alt="Qwen3-VL-32B predictions and inset views for overhead lane signs" />
+                    </a>
+                  </figure>
+                  <figure>
+                    <figcaption><span class="model-dot thinkloc"></span>ThinkLoc</figcaption>
+                    <a href="assets/figure6/lane-signs-thinkloc.webp" target="_blank" rel="noopener">
+                      <img src="assets/figure6/lane-signs-thinkloc.webp" width="1377" height="858" loading="lazy" alt="ThinkLoc predictions and inset views for overhead lane signs" />
+                    </a>
+                  </figure>
+                </div>
+                <p class="pair-caption">The lower insets show lane signs across the gantry and a smaller roadside sign recovered by ThinkLoc.</p>
+              </article>
+              <article class="road-pair">
+                <h3>Rainy night</h3>
+                <div class="pair-grid">
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot qwen"></span>Qwen3-VL
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size Qwen3-VL image, Rainy night"
+                      href="assets/scenes/rain-qwen.jpg"
+                      target="_blank"
+                      ><img
+                        alt="Qwen3-VL traffic-sign boxes, Rainy night"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/rain-qwen.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Rainy night, qwen"
+                        loading="lazy"
+                        src="assets/scenes/rain-qwen-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot thinkloc"></span>ThinkLoc
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size ThinkLoc image, Rainy night"
+                      href="assets/scenes/rain-thinkloc.jpg"
+                      target="_blank"
+                      ><img
+                        alt="ThinkLoc traffic-sign boxes, Rainy night"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/rain-thinkloc.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Rainy night, thinkloc"
+                        loading="lazy"
+                        src="assets/scenes/rain-thinkloc-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                </div>
+                <p class="pair-caption">
+                  Compare the boundaries of the signs above the wet road.
+                </p>
+              </article>
+              <article class="road-pair">
+                <h3>Adjacent small signs</h3>
+                <div class="pair-grid">
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot qwen"></span>Qwen3-VL
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size Qwen3-VL image, Adjacent small signs"
+                      href="assets/scenes/adjacent-qwen.jpg"
+                      target="_blank"
+                      ><img
+                        alt="Qwen3-VL traffic-sign boxes, Adjacent small signs"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/adjacent-qwen.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Adjacent small signs, qwen"
+                        loading="lazy"
+                        src="assets/scenes/adjacent-qwen-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot thinkloc"></span>ThinkLoc
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size ThinkLoc image, Adjacent small signs"
+                      href="assets/scenes/adjacent-thinkloc.jpg"
+                      target="_blank"
+                      ><img
+                        alt="ThinkLoc traffic-sign boxes, Adjacent small signs"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/adjacent-thinkloc.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Adjacent small signs, thinkloc"
+                        loading="lazy"
+                        src="assets/scenes/adjacent-thinkloc-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                </div>
+                <p class="pair-caption">
+                  The baseline box spans the gap. ThinkLoc separates the two
+                  neighboring signs.
+                </p>
+              </article>
+              <article class="road-pair">
+                <h3>Cluttered intersection</h3>
+                <div class="pair-grid">
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot qwen"></span>Qwen3-VL
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size Qwen3-VL image, Cluttered intersection"
+                      href="assets/scenes/intersection-qwen.jpg"
+                      target="_blank"
+                      ><img
+                        alt="Qwen3-VL traffic-sign boxes, Cluttered intersection"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/intersection-qwen.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Cluttered intersection, qwen"
+                        loading="lazy"
+                        src="assets/scenes/intersection-qwen-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot thinkloc"></span>ThinkLoc
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size ThinkLoc image, Cluttered intersection"
+                      href="assets/scenes/intersection-thinkloc.jpg"
+                      target="_blank"
+                      ><img
+                        alt="ThinkLoc traffic-sign boxes, Cluttered intersection"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/intersection-thinkloc.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Cluttered intersection, thinkloc"
+                        loading="lazy"
+                        src="assets/scenes/intersection-thinkloc-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                </div>
+                <p class="pair-caption">
+                  Inspect the separate boxes around the signs mounted on the same
+                  pole.
+                </p>
+              </article>
+              <article class="road-pair">
+                <h3>Distant nighttime signs</h3>
+                <div class="pair-grid">
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot qwen"></span>Qwen3-VL
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size Qwen3-VL image, Distant nighttime signs"
+                      href="assets/scenes/night-qwen.jpg"
+                      target="_blank"
+                      ><img
+                        alt="Qwen3-VL traffic-sign boxes, Distant nighttime signs"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/night-qwen.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Distant nighttime signs, qwen"
+                        loading="lazy"
+                        src="assets/scenes/night-qwen-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                  <figure>
+                    <figcaption>
+                      <span class="model-dot thinkloc"></span>ThinkLoc
+                    </figcaption>
+                    <a
+                      aria-label="Open full-size ThinkLoc image, Distant nighttime signs"
+                      href="assets/scenes/night-thinkloc.jpg"
+                      target="_blank"
+                      ><img
+                        alt="ThinkLoc traffic-sign boxes, Distant nighttime signs"
+                        height="1350"
+                        loading="lazy"
+                        src="assets/scenes/night-thinkloc.jpg"
+                        width="2400"
+                    /></a>
+                    <div class="paired-detail">
+                      <span>Detail</span
+                      ><img
+                        alt="Matched sign detail from Figure 10, Distant nighttime signs, thinkloc"
+                        loading="lazy"
+                        src="assets/scenes/night-thinkloc-detail.jpg"
+                      />
+                    </div>
+                  </figure>
+                </div>
+                <p class="pair-caption">
+                  Two neighboring lane signs remain distinct in the ThinkLoc
+                  prediction.
+                </p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="wrap citation" id="citation">
+        <h2>Cite ThinkLoc.</h2>
+        <div>
+          <button id="copy">Copy BibTeX</button>
+          <pre id="bib">
+@misc{ren_thinkloc,
+  title  = {{ThinkLoc}: Making Localization Thinkable
+            through Grounding Actions},
+  author = {Ren, Xiangxuan and Tang, Pin and Wang, Guoqing
+            and Hou, Liping and Tu, Haifeng
+            and Zhao, Guodongfang and Ma, Chao},
+  note   = {Manuscript}
+}</pre
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap">
+        <a class="brand" href="#main"
+          ><img
+            alt=""
+            height="22"
+            src="assets/icon.svg?v=28"
+            width="22"
+          />ThinkLoc</a
+        ><a href="assets/ThinkLoc.pdf" target="_blank">Read the paper</a>
+        <a href="credits.html">Credits</a>
+      </div>
+    </footer>
+  </body>
+</html>

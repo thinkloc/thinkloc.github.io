@@ -1,0 +1,76 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.990
+Once reasoning identifies the target, how can it determine where each edge belongs?
+
+00:00:02.990 --> 00:00:07.550
+The tall mast belongs to the nearer boat.
+
+00:00:07.550 --> 00:00:09.000
+Reasoning identifies the target. The words converge on the nearer boat.
+
+00:00:09.000 --> 00:00:09.560
+The reasoning stops.
+
+00:00:09.560 --> 00:00:14.970
+The reasoning ends. Four coordinates are left to prediction. Four numbers form a single guessed box.
+
+00:00:14.970 --> 00:00:16.120
+The guessed top edge leaves out the mast.
+
+00:00:16.120 --> 00:00:22.950
+For Qwen2.5-VL-7B, localization errors account for 50 percent of failed predictions on ReasonSeg-val and 57 percent on RefCOCO-val*, using one expression per image on the latter.
+
+00:00:22.950 --> 00:00:26.270
+The target words rise to meet the image coordinates. The mast tip is at y = 85 and the current top edge at y = 316.
+
+00:00:26.270 --> 00:00:27.746
+Consider a top edge at y = 200. That would still cut off the mast.
+
+00:00:27.746 --> 00:00:29.686
+The thought “The mast tip is still outside” lights up. Its signal travels up the axis to the top edge.
+
+00:00:29.686 --> 00:00:31.471
+The signal reaches the box. Its top edge rises from 316 to 83 pixels, bringing the mast tip inside.
+
+00:00:31.471 --> 00:00:34.939
+The raised edge holds on the coordinate plane above the semantic trajectory.
+
+00:00:34.939 --> 00:00:38.775
+The mast node fades. The bow is still outside. A second thought signals the left edge to move from 936 to 635 pixels.
+
+00:00:39.661 --> 00:00:42.058
+Each grounding action turns reasoning into coordinates. The final box includes the mast, bow and oar.
+
+00:00:42.058 --> 00:00:44.358
+Multi-turn grounding re-encodes visual updates. ThinkLoc learns to choose an edge and its displacement.
+
+00:00:44.358 --> 00:00:47.158
+ThinkLoc reasons that the mast extends above the box. Its action raises the top edge.
+
+00:00:47.158 --> 00:00:49.238
+Multi-turn grounding re-encodes the image with its new box. Those features guide the next prediction.
+
+00:00:49.238 --> 00:00:51.958
+The bow lies outside the box. ThinkLoc moves the left edge using the same visual features.
+
+00:00:51.958 --> 00:00:55.438
+Multi-turn grounding encodes the updated image again. ThinkLoc still has one image pass.
+
+00:00:55.438 --> 00:00:57.508
+Both boxes enclose the whole boat.
+
+00:00:57.508 --> 00:01:01.258
+From one image encoding and the current box, ThinkLoc learns which edge to move, in which direction, and by how much.
+
+00:01:01.258 --> 00:01:05.308
+The mast tip is above the box. Raise the top edge to 83 pixels.
+
+00:01:05.308 --> 00:01:09.408
+The mast now fits, but the bow extends past the left edge. Move that edge to 635 pixels.
+
+00:01:09.408 --> 00:01:13.458
+The bow, mast and oar are all inside the box. Stop.
+
+00:01:13.458 --> 00:01:16.708
+ThinkLoc. Making Localization Thinkable through Grounding Actions.

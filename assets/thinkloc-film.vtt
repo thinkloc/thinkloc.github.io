@@ -1,24 +1,24 @@
 WEBVTT
 
-00:00:00.000 --> 00:00:02.990
-Once reasoning identifies the target, how can it determine where each edge belongs?
+00:00:00.000 --> 00:00:02.050
+Once the model identifies the target, where do its coordinates come from?
 
-00:00:02.990 --> 00:00:07.550
-The tall mast belongs to the nearer boat.
+00:00:02.050 --> 00:00:04.990
+How can reasoning shape those coordinates?
 
-00:00:07.550 --> 00:00:09.000
-Reasoning identifies the target. The words converge on the nearer boat.
+00:00:04.990 --> 00:00:07.870
+Semantic clues converge on the identity of the boat.
 
-00:00:09.000 --> 00:00:09.560
-The reasoning stops.
+00:00:07.870 --> 00:00:08.870
+The tall mast belongs to the nearer boat. The reasoning trace closes here.
 
-00:00:09.560 --> 00:00:14.970
-The reasoning ends. Four coordinates are left to prediction. Four numbers form a single guessed box.
+00:00:08.870 --> 00:00:11.080
+Coordinates and a box appear in one step. The edge-reasoning field is still blank.
 
-00:00:14.970 --> 00:00:16.120
+00:00:11.080 --> 00:00:14.620
 The guessed top edge leaves out the mast.
 
-00:00:16.120 --> 00:00:22.950
+00:00:14.620 --> 00:00:22.950
 For Qwen2.5-VL-7B, localization errors account for 50 percent of failed predictions on ReasonSeg-val and 57 percent on RefCOCO-val*, using one expression per image on the latter.
 
 00:00:22.950 --> 00:00:26.270
@@ -64,10 +64,10 @@ Both boxes enclose the whole boat.
 From one image encoding and the current box, ThinkLoc learns which edge to move, in which direction, and by how much.
 
 00:01:01.258 --> 00:01:05.308
-The mast tip is above the box. Raise the top edge to 83 pixels.
+The mast tip is above the box. A move action raises the top edge from 316 to 83 pixels.
 
 00:01:05.308 --> 00:01:09.408
-The mast now fits, but the bow extends past the left edge. Move that edge to 635 pixels.
+The mast now fits, but the bow extends past the left edge. A second move shifts the left edge from 936 to 635 pixels.
 
 00:01:09.408 --> 00:01:13.458
 The bow, mast and oar are all inside the box. Stop.

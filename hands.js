@@ -25,7 +25,15 @@
   const control = byId("motion");
   const markers = [...player.querySelectorAll(".grounding-steps li")];
 
-  const timings = [3550, 3700, 3950, 4550, 4400, 3050];
+  const outcomes = [
+    ["Target selection", "The first box selects the distant bus."],
+    ["Target selection", "That bus is still inside the frame. Discard the proposal."],
+    ["Target found", "The box is on the left bus. Its roof still extends above the top edge."],
+    ["Boundary placement", "Raising the top edge brings the roof inside."],
+    ["Boundary placement", "A smaller move removes the last strip of background."],
+    ["Final box", "Same bus. The dashed outline shows the first box on this target."],
+  ];
+  const timings = [3550, 3700, 3950, 4550, 4400, 4900];
   const duration = timings.reduce((sum, time) => sum + time, 0);
   const actionAt = 0.57;
   let elapsed = motionPreference.matches ? duration - 1 : 0;
@@ -248,7 +256,10 @@
       announced = false;
       executed = false;
       scored = false;
+      player.dataset.decision = "inspect";
       preparePaperFrame(step);
+      byId("trajectory-label").textContent = "Inspecting";
+      byId("trajectory-outcome").textContent = current.name === "End" ? "Are the visible edges enclosed?" : "Read the current target and its boundaries.";
       const geometric = current.name === "Move" || current.name === "End";
       player.dataset.reasoning = geometric ? "coordinates" : "target";
       scope.textContent = geometric ? "· Where are its edges?" : "· Which bus?";
@@ -267,6 +278,7 @@
     if (!announced && phase >= 0.36) {
       announced = true;
       showPaperAction(step);
+      player.dataset.decision = current.name === "End" ? "end" : "continue";
       measure();
     }
 
@@ -291,6 +303,16 @@
     if (!executed) {
       executed = true;
       shape = executePaperFrame(step);
+      byId("trajectory-label").textContent = outcomes[step][0];
+      byId("trajectory-outcome").textContent = outcomes[step][1];
+      if (current.name === "End") {
+        const coarse = actionTrace.find(item => item.name === "Add").box;
+        const outline = document.createElement("i");
+        outline.className = "first-target-outline";
+        const [l,t,r,b] = coarse;
+        Object.assign(outline.style,{left:l*100+"%",top:t*100+"%",width:(r-l)*100+"%",height:(b-t)*100+"%"});
+        stage.querySelector(".action-overlay").prepend(outline);
+      }
     }
     const progress = (phase - actionAt) / (1 - actionAt);
     paintAction(current.name, before, after, progress);
